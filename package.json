@@ -1,0 +1,85 @@
+{
+  "name": "dsh-szg-token-report",
+  "version": "0.1.0",
+  "description": "DeepSeek Harness plugin: token usage and subscription-quota reporting — scan session logs for tokens and cost, and show per-account API balances / subscription windows. · 时之光 Token 用量报表：会话日志抽取 + 通道维度计价 + 供应商额度/余额卡 + token_report 工具",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "skyyyyyk"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/skyyyyyk/dsh-szg-token-report.git"
+  },
+  "homepage": "https://github.com/skyyyyyk/dsh-szg-token-report#readme",
+  "bugs": {
+    "url": "https://github.com/skyyyyyk/dsh-szg-token-report/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "token-usage",
+    "cost",
+    "quota",
+    "balance",
+    "cordis"
+  ],
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0"
+  },
+  "main": "./src/index.ts",
+  "exports": {
+    ".": {
+      "default": "./src/index.ts"
+    },
+    "./client": {
+      "default": "./lib/client.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "lib",
+    "scripts",
+    "cordis.patch.yml",
+    "README.md",
+    "README.en.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-slots"
+      ]
+    }
+  },
+  "scripts": {
+    "bundle": "node scripts/build-client.mjs",
+    "test": "vitest run",
+    "test:xai": "node --test tests/xai-quota.node.test.mjs"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.0.4",
+    "@deepseek-ai/dsh-tools": "^0.2.0-rc.2 || ^0.3.0-rc.1",
+    "react": "^18.2.0",
+    "@deepseek-ai/schemastery": "~3.19.0"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "~4.0.4",
+    "@deepseek-ai/dsh-client-ui-settings": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-client-ui-slots": "0.2.0-rc.2",
+    "@deepseek-ai/dsh-tools": "0.2.0-rc.2",
+    "@deepseek-ai/schemastery": "~3.18.4",
+    "@types/react": "^18.3.0",
+    "esbuild": "^0.28.1",
+    "react": "^18.2.0",
+    "vitest": "^4.1.0"
+  }
+}

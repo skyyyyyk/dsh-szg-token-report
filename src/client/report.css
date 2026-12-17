@@ -1,0 +1,1260 @@
+/*
+ * 时之光 Token 用量报表 · 样式（浏览器半边）。
+ *
+ * 迁移自 szg `gui/static/report.css` 的信息层级（KPI → 摘要 → 预警 → 明细 → 图表），
+ * 配色改用 dsh 主题 token（--dsw-*，带 fallback 以防老宿主缺 token），
+ * 明暗主题都跟随；只有金额/节省/高峰这类语义色保留字面值（它们是数据语义，不是主题面）。
+ *
+ * 布局约束：本页是**主界面整幅页面**（`main` 槽，key = szg-token-report-panel）——
+ * 主区只给格子、不给内边距也不给滚动，所以根元素自己拥有这两样（与「模型管理」同款契约）；
+ * 内部只做「卡片 + 自适应网格」，表格在窄屏横向滚动而不是撑破容器。
+ */
+
+.szgtr-root {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  /* 主区整幅页面：内边距 + 自己的滚动容器（主区不给）。 */
+  padding: 24px;
+  height: 100%;
+  overflow: auto;
+  box-sizing: border-box;
+  color: var(--dsw-alias-label-primary, inherit);
+  font-size: 12.5px;
+}
+
+/* ── 头部 ───────────────────────────────────────────── */
+.szgtr-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.szgtr-head-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-right: auto;
+}
+
+.szgtr-head-title h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.szgtr-head-sub {
+  color: var(--dsw-alias-label-tertiary, rgb(0 0 0 / 45%));
+  font-size: 11px;
+}
+
+.szgtr-ranges {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--dsw-alias-border-l2, rgb(0 0 0 / 12%));
+  border-radius: 8px;
+}
+
+.szgtr-range {
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary, inherit);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.szgtr-range:hover {
+  background: var(--dsw-alias-bg-module-platform, rgb(0 0 0 / 6%));
+}
+
+.szgtr-range-active {
+  background: var(--dsw-alias-bg-module-platform, rgb(0 0 0 / 10%));
+  color: var(--dsw-alias-label-primary, inherit);
+  font-weight: 600;
+}
+
+.szgtr-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.szgtr-btn {
+  padding: 5px 10px;
+  border: 1px solid var(--dsw-alias-border-l2, rgb(0 0 0 / 12%));
+  border-radius: 8px;
+  background: var(--dsw-alias-bg-layer-3, #fff);
+  color: var(--dsw-alias-label-primary, inherit);
+  font-size: 12px;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.szgtr-btn:hover:not(:disabled) {
+  background: var(--dsw-alias-bg-module-platform, rgb(0 0 0 / 6%));
+}
+
+.szgtr-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.szgtr-btn-link {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ── 状态与提示 ─────────────────────────────────────── */
+.szgtr-state {
+  padding: 28px 12px;
+  border: 1px dashed var(--dsw-alias-border-l2, rgb(0 0 0 / 12%));
+  border-radius: 10px;
+  color: var(--dsw-alias-label-tertiary, rgb(0 0 0 / 45%));
+  text-align: center;
+}
+
+.szgtr-state-error {
+  border-color: rgb(239 68 68 / 45%);
+  color: #ef4444;
+}
+
+.szgtr-notice {
+  padding: 6px 10px;
+  border: 1px solid rgb(79 140 255 / 35%);
+  border-radius: 8px;
+  background: rgb(79 140 255 / 8%);
+  font-size: 11.5px;
+}
+
+.szgtr-notice-error {
+  border-color: rgb(239 68 68 / 35%);
+  background: rgb(239 68 68 / 8%);
+}
+
+/* ── KPI ────────────────────────────────────────────── */
+.szgtr-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+}
+
+.szgtr-kpi {
+  padding: 10px 12px;
+  border: 1px solid var(--dsw-alias-border-l2, rgb(0 0 0 / 10%));
+  border-radius: 10px;
+  background: var(--dsw-alias-bg-layer-3, #fff);
+}
+
+.szgtr-kpi-value {
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+.szgtr-kpi-label {
+  margin-top: 2px;
+  color: var(--dsw-alias-label-tertiary, rgb(0 0 0 / 45%));
+  font-size: 11px;
+}
+
+.szgtr-kpi-hint {
+  margin-top: 2px;
+  color: var(--dsw-alias-label-tertiary, rgb(0 0 0 / 45%));
+  font-size: 10.5px;
+}
+
+.szgtr-kpi-accent .szgtr-kpi-value { color: #4f8cff; }
+.szgtr-kpi-saved .szgtr-kpi-value { color: #22c55e; }
+
+/* ── 卡片 ───────────────────────────────────────────── */
+.szgtr-card {
+  padding: 10px 12px;
+  border: 1px solid var(--dsw-alias-border-l2, rgb(0 0 0 / 10%));
+  border-radius: 10px;
+  background: var(--dsw-alias-bg-layer-3, #fff);
+}
+
+.szgtr-card-title {
+  margin-bottom: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.szgtr-warn {
+  border-color: rgb(245 158 11 / 40%);
+  background: rgb(245 158 11 / 6%);
+}
+
+.szgtr-ok {
+  border-color: rgb(34 197 94 / 35%);
+  background: rgb(34 197 94 / 5%);
+}
+
+.szgtr-bucket-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 3px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.szgtr-bucket-label {
+  min-width: 32px;
+  color: var(--dsw-alias-label-secondary, inherit);
+}
+
+.szgtr-bucket-item {
+  color: var(--dsw-alias-label-secondary, inherit);
+}
+
+.szgtr-delta {
+  margin-left: 4px;
+  color: var(--dsw-alias-label-tertiary, rgb(0 0 0 / 45%));
+  font-size: 11px;
+}
+
+.szgtr-saved { color: #22c55e; }
+.szgtr-muted { color: var(--dsw-alias-label-tertiary, rgb(0 0 0 / 45%)); }
+.szgtr-warn-text { color: #f59e0b; }
+.szgtr-money { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.szgtr-hint {
+  margin-top: 6px;
+  color: var(--dsw-alias-label-tertiary, rgb(0 0 0 / 45%));
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.szgtr-hint code,
+.szgtr-foot code,
+.szgtr-unpriced-list code {
+  padding: 0 3px;
+  border-radius: 4px;
+  background: var(--dsw-alias-bg-module-platform, rgb(0 0 0 / 6%));
+  font-size: 11px;
+}
+
+.szgtr-unpriced-list {
+  margin: 4px 0 0;
+  padding-left: 16px;
+  line-height: 1.7;
+}
+
+.szgtr-pre {
+  margin: 6px 0 0;
+  padding: 8px 10px;
+  overflow-x: auto;
+  border-radius: 8px;
+  background: var(--dsw-alias-bg-module-platform, rgb(0 0 0 / 5%));
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* ── 通道 ───────────────────────────────────────────── */
+.szgtr-provider-list,
+.szgtr-sources {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.szgtr-provider-row,
+.szgtr-source {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+  border-bottom: 1px dashed var(--dsw-alias-border-l1, rgb(0 0 0 / 8%));
+}
+
+.szgtr-provider-row:last-child,
+.szgtr-source:last-child { border-bottom: 0; }
+
+.szgtr-provider-name,
+.szgtr-source-name {
+  min-width: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.szgtr-tag {
+  padding: 1px 6px;
+  border-radius: 6px;
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+
+.szgtr-tag-metered { background: rgb(79 140 255 / 14%); color: #4f8cff; }
+.szgtr-tag-subscription { background: rgb(168 85 247 / 14%); color: #a855f7; }
+.szgtr-tag-unpriced { background: rgb(245 158 11 / 16%); color: #f59e0b; }
+
+/* ── 明细表 ─────────────────────────────────────────── */
+.szgtr-table-wrap {
+  overflow-x: auto;
+}
+
+.szgtr-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.szgtr-table th {
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--dsw-alias-border-l2, rgb(0 0 0 / 12%));
+  color: var(--dsw-alias-label-tertiary, rgb(0 0 0 / 45%));
+  font-weight: 500;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.szgtr-table th:first-child,
+.szgtr-table th:nth-child(2) { text-align: left; }
+
+.szgtr-table td {
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--dsw-alias-border-l1, rgb(0 0 0 / 6%));
+  text-align: right;
+  white-space: nowrap;
+}
+
+.szgtr-table td:first-child,
+.szgtr-table td:nth-child(2) { text-align: left; }
+
+.szgtr-cell-model {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.szgtr-dot {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+}
+
+.szgtr-unpriced {
+  padding: 0 4px;
+  border-radius: 4px;
+  background: rgb(245 158 11 / 18%);
+  color: #f59e0b;
+  cursor: help;
+}
+
+.szgtr-price {
+  max-width: 260px;
+  overflow: hidden;
+  color: var(--dsw-alias-label-tertiary, rgb(0 0 0 / 45%));
+  text-overflow: ellipsis;
+}
+
+/* ── 图表 ───────────────────────────────────────────── */
+.szgtr-chart {
+  display: block;
+  width: 100%;
+  height: 150px;
+}
+
+.szgtr-bar { fill: rgb(79 140 255 / 42%); }
+.szgtr-bar:hover { fill: rgb(79 140 255 / 65%); }
+.szgtr-cost-line {
+  fill: none;
+  stroke: #f59e0b;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+.szgtr-cost-dot { fill: #f59e0b; }
+
+.szgtr-hours,
+.szgtr-weeks {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 110px;
+}
+
+.szgtr-hour,
+.szgtr-week {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.szgtr-hour-bar {
+  width: 100%;
+  max-width: 22px;
+  border-radius: 3px 3px 0 0;
+  background: rgb(79 140 255 / 45%);
+}
+
+.szgtr-hour-peak .szgtr-hour-bar { background: rgb(239 68 68 / 55%); }
+.szgtr-hour-label,
+.szgtr-week-label {
+  color: var(--dsw-alias-label-tertiary, rgb(0 0 0 / 45%));
+  font-size: 9.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.szgtr-week-bar {
+  width: 100%;
+  max-width: 30px;
+  border-radius: 3px 3px 0 0;
+  background: rgb(168 85 247 / 45%);
+}
+
+/* ── 会话 ───────────────────────────────────────────── */
+.szgtr-sessions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.szgtr-session {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.szgtr-session-id {
+  min-width: 72px;
+  font-family: var(--dsw-font-mono, Consolas, monospace);
+  font-size: 11px;
+}
+
+.szgtr-session-bar,
+.szgtr-session-bar i {
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+}
+
+.szgtr-session-bar {
+  flex: 1;
+  min-width: 60px;
+  background: var(--dsw-alias-bg-module-platform, rgb(0 0 0 / 8%));
+}
+
+.szgtr-session-bar i {
+  background: linear-gradient(90deg, rgb(79 140 255 / 85%), rgb(168 85 247 / 75%));
+}
+
+.szgtr-session-time { min-width: 62px; text-align: right; }
+
+/* ── 页脚 ───────────────────────────────────────────── */
+.szgtr-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 4px;
+  border-top: 1px solid var(--dsw-alias-border-l1, rgb(0 0 0 / 6%));
+  color: var(--dsw-alias-label-tertiary, rgb(0 0 0 / 45%));
+  font-size: 10.5px;
+  word-break: break-all;
+}
+
+/* ── 账户与用量（订阅额度 / API 余额） ───────────────── */
+/*
+ * 账户区与下方本机分析是两个数据面，视觉上同族、口径上分开：
+ * 订阅用紫色点缀、API 用蓝色点缀，卡片圆角与留白与其他卡片一致，
+ * 不做第二套皮肤。数字用等宽数字排版，刷新时不会左右跳动。
+ */
+.szgtr-accounts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--dsw-alias-border-l2, rgb(0 0 0 / 12%));
+  border-radius: 16px;
+  background: var(--dsw-alias-bg-layer-2, transparent);
+}
+
+.szgtr-accounts-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.szgtr-accounts-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-right: auto;
+}
+
+.szgtr-accounts-title h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.szgtr-accounts-sub {
+  color: var(--dsw-alias-label-tertiary, rgb(0 0 0 / 45%));
+  font-size: 11px;
+}
+
+/* 取数账目：上次成功取数的相对时间 + 最近一次刷新真查/跳过多少张。
+   把「没刷新」与「刷新了但被节流」分开，一屏之内能自证。 */
+.szgtr-accounts-meta {
+  color: var(--dsw-alias-label-tertiary, rgb(0 0 0 / 45%));
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.szgtr-accounts-foot { margin-top: 2px; }
+
+.szgtr-acct-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.szgtr-acct-group-title {
+  color: var(--dsw-alias-label-secondary, rgb(0 0 0 / 60%));
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.szgtr-acct-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(282px, 1fr));
+  gap: 10px;
+}
+
+.szgtr-acct {
+  --szgtr-acct-accent: #4f8cff;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--dsw-alias-border-l2, rgb(0 0 0 / 12%));
+  border-top: 3px solid var(--szgtr-acct-accent);
+  border-radius: 14px;
+  background: var(--dsw-alias-bg-layer-3, #fff);
+  font-variant-numeric: tabular-nums;
+}
+
+.szgtr-acct-sub { --szgtr-acct-accent: #a855f7; }
+.szgtr-acct-api { --szgtr-acct-accent: #4f8cff; }
+
+.szgtr-acct-stale {
+  border-color: rgb(245 158 11 / 45%);
+  border-top-color: #f59e0b;
+}
+
+/* 「额度已用完」只做**标签级**表达，卡片本体保持原有配色（紫=订阅 / 蓝=API）。
+   刻意不给整卡加红边或降饱和：卡片顶部那道色带是「这是哪类账户」的稳定标识，
+   一屏六张卡时它是扫读的锚点；把它染红等于用状态覆盖身份，反而更难分辨。
+   用尽的结论由头部的徽标（实心红底白字）与各周期的斜纹空轨承担——那两处的
+   对比度足够被一眼看到，不需要再借整卡的底色来强调。 */
+
+/* 徽标：实心红底白字。它是全卡唯一的实心块——「已用完」必须比任何百分比数字更先被看到，
+   而浅色底 + 红字在「剩余 0%」旁边会被读成同一层级的提示。 */
+.szgtr-acct-spent-badge {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgb(239 68 68 / 12%);
+  color: #dc2626;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.szgtr-acct-spent-badge-all {
+  background: #ef4444;
+  color: #fff;
+  box-shadow: 0 1px 3px rgb(239 68 68 / 35%);
+}
+
+.szgtr-acct-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.szgtr-acct-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: auto;
+  min-width: 0;
+}
+
+.szgtr-acct-name {
+  font-size: 13px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.szgtr-acct-mode {
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.szgtr-acct-mode-sub {
+  background: rgb(168 85 247 / 14%);
+  color: #a855f7;
+}
+
+.szgtr-acct-mode-api {
+  background: rgb(79 140 255 / 14%);
+  color: #3b82f6;
+}
+
+.szgtr-acct-head-right {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.szgtr-acct-status {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--dsw-alias-bg-module-platform, rgb(0 0 0 / 6%));
+  color: var(--dsw-alias-label-secondary, rgb(0 0 0 / 60%));
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.szgtr-acct-status-live { background: rgb(34 197 94 / 14%); color: #16a34a; }
+.szgtr-acct-status-stale { background: rgb(245 158 11 / 18%); color: #b45309; font-weight: 600; }
+.szgtr-acct-status-error,
+.szgtr-acct-status-forbidden { background: rgb(239 68 68 / 14%); color: #dc2626; }
+.szgtr-acct-status-throttled { background: rgb(245 158 11 / 16%); color: #b45309; }
+.szgtr-acct-status-pending { background: rgb(79 140 255 / 12%); color: #3b82f6; }
+
+/* 计费周期徽标：回答「这套餐还能用多久」，与「额度剩多少」分开呈现 */
+.szgtr-acct-cycle {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgb(168 85 247 / 12%);
+  color: #9333ea;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.szgtr-acct-console {
+  color: var(--dsw-alias-brand-primary, #4d6bfe);
+  font-size: 11px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.szgtr-acct-console:hover { text-decoration: underline; }
+
+.szgtr-acct-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.szgtr-acct-note { font-size: 11.5px; }
+
+/* 计费周期（套餐买到哪天）：独立成行，与下方「额度窗口」明确区分 */
+.szgtr-acct-billing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgb(168 85 247 / 8%);
+  font-size: 11px;
+}
+
+.szgtr-acct-billing-label {
+  font-weight: 650;
+  color: #9333ea;
+  white-space: nowrap;
+}
+
+.szgtr-acct-billing-range {
+  font-variant-numeric: tabular-nums;
+}
+
+.szgtr-acct-billing-remain {
+  color: var(--dsw-alias-label-secondary, rgb(0 0 0 / 60%));
+}
+
+/* 「到期不续」：与「还剩 N 天」并列的一条独立事实——周额度会重置、套餐不会。
+   用橙色小徽标而不是纯灰字，避免被读成一句无关的标签。 */
+.szgtr-acct-billing-cancel {
+  padding: 0 6px;
+  border: 1px solid #fdba74;
+  border-radius: 999px;
+  color: #c2410c;
+  font-size: 0.92em;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* 有数据时的口径说明：字号降一级、颜色淡化，避免与数字抢视线 */
+.szgtr-acct-note-muted {
+  color: var(--dsw-alias-text-tertiary, #8a8f98);
+  font-size: 11px;
+  line-height: 1.5;
+  border-top: 1px dashed rgb(127 127 127 / 18%);
+  padding-top: 8px;
+}
+
+.szgtr-acct-stale-badge {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgb(245 158 11 / 14%);
+  color: #b45309;
+  font-size: 11px;
+}
+
+/* 骨架：首屏没有数字时画占位线，绝不显示 0 */
+.szgtr-acct-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.szgtr-skeleton-line {
+  height: 12px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, rgb(127 127 127 / 12%), rgb(127 127 127 / 22%), rgb(127 127 127 / 12%));
+  background-size: 200% 100%;
+  animation: szgtr-skeleton 1.4s ease-in-out infinite;
+}
+
+.szgtr-skeleton-short { width: 55%; }
+
+@keyframes szgtr-skeleton {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .szgtr-skeleton-line { animation: none; }
+}
+
+/* 周期行：横向进度条显示剩余量，宽屏下比环形图省空间也更好比较 */
+.szgtr-window {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.szgtr-window-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.szgtr-window-name {
+  color: var(--dsw-alias-label-secondary, rgb(0 0 0 / 60%));
+  font-size: 11.5px;
+  margin-right: auto;
+}
+
+.szgtr-window-value {
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.szgtr-window-ok { color: inherit; }
+.szgtr-window-warn { color: #b45309; }
+.szgtr-window-critical { color: #dc2626; }
+/* 用尽的数值位：比「临界」更重（700 + 灰色系）——0% 是既成事实，红色留给「还会变化」的预警，
+   两者同色会让人以为「已用尽」也只是提醒。 */
+.szgtr-window-exhausted { color: #dc2626; font-weight: 700; }
+
+/* 已用完的周期行：整行轻微压暗，让同一张卡里「还能用」的周期被眼睛先挑出来。 */
+.szgtr-window-spent .szgtr-window-name,
+.szgtr-window-spent .szgtr-window-foot { opacity: 0.72; }
+
+/* 「余量用不上」的周期行：月额度空了，本周还写着「剩余 97%」——那 97% 调不动。
+   处理方式与「已用完」必须不同：数字仍按供应商原值显示（它是真的），但整行转灰、
+   数值去色、进度条转灰蓝，视觉上明确「这是死额度」。
+   绝不用红色：红在这里会被读成「也快用完了」，而事实是「它有的是，只是轮不到它」。 */
+.szgtr-window-unusable .szgtr-window-name { color: var(--dsw-alias-label-tertiary, rgb(0 0 0 / 45%)); }
+.szgtr-window-unusable .szgtr-window-value { color: var(--dsw-alias-label-tertiary, rgb(0 0 0 / 45%)); font-weight: 500; }
+.szgtr-window-unusable .szgtr-window-foot { opacity: 0.8; }
+
+.szgtr-bar-unusable i {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--dsw-alias-label-tertiary, rgb(0 0 0 / 45%)) 0 3px,
+    transparent 3px 6px
+  );
+  opacity: 0.55;
+}
+
+/* 「用不上」胶囊：与「已用完」同形不同色（灰而非红），说明的是「有余量但用不到」。 */
+.szgtr-pill-unusable {
+  padding: 0 6px;
+  border: 1px solid var(--dsw-alias-border-l2, rgb(0 0 0 / 20%));
+  border-radius: 999px;
+  background: var(--dsw-alias-bg-module-platform, rgb(0 0 0 / 6%));
+  color: var(--dsw-alias-label-secondary, rgb(0 0 0 / 60%));
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+/* 周期行的「已用完」标签：与卡片头徽标同一套语言（浅红底红字，圆角胶囊），
+   但字号更小——它只解释这一行，不承担「一眼扫到」的职责。 */
+.szgtr-pill-spent {
+  padding: 0 6px;
+  border: 1px solid rgb(239 68 68 / 38%);
+  border-radius: 999px;
+  background: rgb(239 68 68 / 10%);
+  color: #dc2626;
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+.szgtr-bar {
+  display: block;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--dsw-alias-bg-module-platform, rgb(0 0 0 / 8%));
+  overflow: hidden;
+}
+
+.szgtr-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgb(79 140 255 / 85%), rgb(168 85 247 / 85%));
+  transition: width 0.25s ease;
+}
+
+.szgtr-bar-warn i { background: #f59e0b; }
+.szgtr-bar-critical i { background: #ef4444; }
+/* 用尽：轨道改为细密斜纹（「这里已经空了」的通用视觉语汇），而不是一条空的灰条——
+   空灰条与「进度条没渲染出来」长得一样。 */
+.szgtr-bar-exhausted {
+  background: repeating-linear-gradient(
+    -45deg,
+    rgb(239 68 68 / 10%) 0 4px,
+    rgb(239 68 68 / 18%) 4px 8px
+  );
+}
+.szgtr-bar-exhausted i { background: transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  .szgtr-bar i { transition: none; }
+}
+
+.szgtr-window-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--dsw-alias-label-tertiary, rgb(0 0 0 / 45%));
+  font-size: 10.5px;
+}
+
+.szgtr-window-note { font-weight: 600; }
+
+/* 计费周期行：比「已用多少」更重要的一点信息，字号同 foot、颜色不压到最淡 */
+.szgtr-window-cycle {
+  color: var(--dsw-alias-label-secondary, rgb(0 0 0 / 60%));
+}
+
+/* 本周期起止：进度条下方一行浅字，回答「这一期从哪天到哪天」 */
+.szgtr-window-period {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px;
+  color: var(--dsw-alias-label-secondary, rgb(0 0 0 / 60%));
+  font-size: 10.5px;
+}
+
+/* 「约」标记：起点是月度倒推，必须比其它文字更显眼一点，避免被当成事实 */
+.szgtr-window-period-approx {
+  padding: 0 4px;
+  border-radius: 999px;
+  background: rgb(245 158 11 / 14%);
+  color: #b45309;
+  font-size: 9.5px;
+  font-weight: 600;
+}
+
+/* 余额：可用余额是视觉中心，来源与分项降一级 */
+.szgtr-balance {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.szgtr-balance-main {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.szgtr-balance-value {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.szgtr-balance-currency {
+  color: var(--dsw-alias-label-tertiary, rgb(0 0 0 / 45%));
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.szgtr-balance-label {
+  color: var(--dsw-alias-label-secondary, rgb(0 0 0 / 60%));
+  font-size: 11px;
+}
+
+.szgtr-balance-detail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: var(--dsw-alias-label-tertiary, rgb(0 0 0 / 45%));
+  font-size: 10.5px;
+}
+
+.szgtr-balance-keylimit {
+  color: var(--dsw-alias-label-secondary, rgb(0 0 0 / 60%));
+  font-size: 10.5px;
+}
+
+.szgtr-acct-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: space-between;
+  padding-top: 6px;
+  border-top: 1px solid var(--dsw-alias-border-l1, rgb(0 0 0 / 6%));
+  color: var(--dsw-alias-label-tertiary, rgb(0 0 0 / 45%));
+  font-size: 10.5px;
+}
+
+.szgtr-billing-hint { line-height: 1.55; }
+
+/* ── 卡片管理（管理模式） ─────────────────────────────────
+ * 管理模式下才出现的控件：操作条 / 管理条 / 候选行 / 已删除区。
+ * 三条纪律：① 平时的卡片不带任何按钮；② 操作条与卡片同宽，不用浮层（浮层要处理
+ * 遮挡、滚动跟随与焦点陷阱）；③ 危险动作（删除）用红字而非红底，避免整屏都是警示色。
+ */
+.szgtr-btn-active {
+  border-color: rgb(79 140 255 / 55%);
+  background: rgb(79 140 255 / 12%);
+  font-weight: 600;
+}
+
+.szgtr-btn-small {
+  padding: 3px 8px;
+  font-size: 11.5px;
+}
+
+.szgtr-btn-danger {
+  border-color: rgb(239 68 68 / 45%);
+  color: #dc2626;
+}
+
+.szgtr-manage-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 10px;
+  border: 1px dashed rgb(79 140 255 / 40%);
+  border-radius: 10px;
+  background: rgb(79 140 255 / 6%);
+}
+
+.szgtr-manage-hint {
+  flex: 1;
+  min-width: 220px;
+  color: var(--dsw-alias-label-secondary, rgb(0 0 0 / 60%));
+  font-size: 11px;
+  line-height: 1.5;
+  word-break: break-all;
+}
+
+.szgtr-manage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.szgtr-acct-live:empty { display: none; }
+
+.szgtr-acct-notice {
+  padding: 5px 9px;
+  border: 1px solid rgb(79 140 255 / 30%);
+  border-radius: 8px;
+  background: rgb(79 140 255 / 7%);
+  font-size: 11.5px;
+}
+
+.szgtr-acct-notice-muted {
+  border-color: var(--dsw-alias-border-l2, rgb(0 0 0 / 12%));
+  background: transparent;
+  color: var(--dsw-alias-label-secondary, rgb(0 0 0 / 60%));
+}
+
+/* 卡片操作条 */
+.szgtr-acct-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--dsw-alias-border-l2, rgb(0 0 0 / 12%));
+}
+
+.szgtr-tool {
+  padding: 2px 7px;
+  border: 1px solid var(--dsw-alias-border-l2, rgb(0 0 0 / 12%));
+  border-radius: 6px;
+  background: var(--dsw-alias-bg-layer-3, #fff);
+  color: var(--dsw-alias-label-primary, inherit);
+  font-size: 11px;
+  line-height: 1.7;
+  cursor: pointer;
+}
+
+.szgtr-tool:hover:not(:disabled) { background: var(--dsw-alias-bg-module-platform, rgb(0 0 0 / 6%)); }
+.szgtr-tool:disabled { opacity: 0.5; cursor: default; }
+.szgtr-tool-danger { color: #dc2626; }
+
+.szgtr-tool-input {
+  width: 110px;
+  padding: 2px 6px;
+  border: 1px solid rgb(79 140 255 / 55%);
+  border-radius: 6px;
+  background: var(--dsw-alias-bg-layer-1, #fff);
+  color: var(--dsw-alias-label-primary, inherit);
+  font-size: 11px;
+}
+
+.szgtr-acct-drag {
+  padding: 2px 6px;
+  border: 1px dashed var(--dsw-alias-border-l2, rgb(0 0 0 / 12%));
+  border-radius: 6px;
+  background: transparent;
+  color: var(--dsw-alias-label-tertiary, rgb(0 0 0 / 45%));
+  font-size: 11px;
+  cursor: grab;
+}
+
+.szgtr-acct-drag:active { cursor: grabbing; }
+
+.szgtr-acct-managed { outline: 1px dashed rgb(79 140 255 / 28%); outline-offset: 2px; }
+.szgtr-acct-dragging { opacity: 0.55; }
+.szgtr-acct-dropping { box-shadow: 0 0 0 2px rgb(79 140 255 / 55%); }
+
+.szgtr-badge {
+  padding: 1px 5px;
+  border: 1px solid var(--dsw-alias-border-l2, rgb(0 0 0 / 12%));
+  border-radius: 5px;
+  color: var(--dsw-alias-label-tertiary, rgb(0 0 0 / 45%));
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.szgtr-badge-custom { border-color: rgb(34 197 94 / 45%); color: #16a34a; }
+.szgtr-badge-hidden { border-color: rgb(245 158 11 / 45%); color: #b45309; }
+.szgtr-badge-locked { border-color: rgb(148 163 184 / 55%); }
+.szgtr-badge-provider { border-color: rgb(79 140 255 / 45%); color: #3b82f6; }
+
+/* 添加面板与候选行 */
+.szgtr-add-panel,
+.szgtr-hidden-shelf {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--dsw-alias-border-l2, rgb(0 0 0 / 12%));
+  border-radius: 12px;
+  background: var(--dsw-alias-bg-layer-2, transparent);
+}
+
+.szgtr-add-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.szgtr-add-search {
+  flex: 1;
+  min-width: 160px;
+  padding: 4px 8px;
+  border: 1px solid var(--dsw-alias-border-l2, rgb(0 0 0 / 12%));
+  border-radius: 8px;
+  background: var(--dsw-alias-bg-layer-3, #fff);
+  color: var(--dsw-alias-label-primary, inherit);
+  font-size: 12px;
+}
+
+.szgtr-candidates {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.szgtr-candidate {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 7px 9px;
+  border: 1px solid var(--dsw-alias-border-l1, rgb(0 0 0 / 6%));
+  border-radius: 9px;
+  background: var(--dsw-alias-bg-layer-3, #fff);
+}
+
+.szgtr-candidate-main {
+  display: flex;
+  flex: 1;
+  min-width: 200px;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.szgtr-candidate-title {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+}
+
+.szgtr-candidate-name {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.szgtr-candidate-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  color: var(--dsw-alias-label-tertiary, rgb(0 0 0 / 45%));
+  font-size: 10.5px;
+  word-break: break-all;
+}
+
+.szgtr-candidate-reason {
+  color: var(--dsw-alias-label-secondary, rgb(0 0 0 / 60%));
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+
+.szgtr-candidate-actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+/* 手动添加表单：收在 <details> 里，展开后两列排布 */
+.szgtr-manual {
+  border-top: 1px dashed var(--dsw-alias-border-l2, rgb(0 0 0 / 12%));
+  padding-top: 8px;
+}
+
+.szgtr-manual > summary {
+  color: var(--dsw-alias-label-secondary, rgb(0 0 0 / 60%));
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.szgtr-manual-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.szgtr-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  color: var(--dsw-alias-label-secondary, rgb(0 0 0 / 60%));
+  font-size: 11px;
+}
+
+.szgtr-field input,
+.szgtr-field select {
+  padding: 4px 7px;
+  border: 1px solid var(--dsw-alias-border-l2, rgb(0 0 0 / 12%));
+  border-radius: 7px;
+  background: var(--dsw-alias-bg-layer-3, #fff);
+  color: var(--dsw-alias-label-primary, inherit);
+  font-size: 12px;
+}
+
+.szgtr-manual-foot {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+/* 键盘焦点与按钮状态：可访问性要求「看得见焦点」，不能只靠 hover */
+.szgtr-btn:focus-visible,
+.szgtr-tool:focus-visible,
+.szgtr-acct-drag:focus-visible,
+.szgtr-tool-input:focus-visible,
+.szgtr-add-search:focus-visible,
+.szgtr-range:focus-visible,
+.szgtr-acct-console:focus-visible {
+  outline: 2px solid var(--dsw-alias-brand-primary, #4d6bfe);
+  outline-offset: 2px;
+}
+
+.szgtr-bar:focus-visible {
+  outline: 2px solid var(--dsw-alias-brand-primary, #4d6bfe);
+  outline-offset: 3px;
+}
+
+/* 窄屏：单列，仅明细表内部横向滚动 */
+@media (max-width: 720px) {
+  .szgtr-root { padding: 14px; }
+  .szgtr-acct-grid { grid-template-columns: 1fr; }
+  .szgtr-balance-value { font-size: 21px; }
+  /* 管理模式下窄屏改为纵向排列：候选行的「类型 + 添加」在右侧会被挤成两行。 */
+  .szgtr-candidate { flex-direction: column; }
+  .szgtr-candidate-actions { width: 100%; justify-content: flex-end; }
+  .szgtr-manage-hint { min-width: 0; }
+}

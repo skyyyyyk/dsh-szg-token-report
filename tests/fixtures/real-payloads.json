@@ -1,0 +1,690 @@
+{
+  "_provenance": {
+    "capturedAt": "2026-10-10",
+    "how": "真实凭据直连供应商接口抓取的响应体（已剔除任何凭据字段），用于适配器的回归断言。",
+    "note": "数值会随时间漂移——断言只校验**口径与结构**（哪个字段映射到哪个窗口、单位是什么、有没有被错误相加），不校验具体数字。"
+  },
+  "opencode-go-usage": {
+    "endpoint": "GET https://opencode.ai/zen/go/v1/usage",
+    "usage": {
+      "rolling": {
+        "status": "ok",
+        "percent": 0,
+        "resetsAt": "2026-10-10T18:35:39.813Z"
+      },
+      "weekly": {
+        "status": "ok",
+        "percent": 0,
+        "resetsAt": "2026-10-12T00:00:00.000Z"
+      },
+      "monthly": {
+        "status": "rate-limited",
+        "percent": 100,
+        "resetsAt": "2026-10-10T15:23:32.000Z"
+      }
+    }
+  },
+  "deepseek-balance": {
+    "endpoint": "GET https://api.deepseek.com/user/balance",
+    "body": {
+      "is_available": true,
+      "balance_infos": [
+        {
+          "currency": "CNY",
+          "total_balance": "7.80",
+          "granted_balance": "0.00",
+          "topped_up_balance": "7.80"
+        }
+      ]
+    }
+  },
+  "moonshot-balance": {
+    "endpoint": "GET https://api.moonshot.cn/v1/users/me/balance",
+    "body": {
+      "code": 0,
+      "data": {
+        "available_balance": 61.31239,
+        "voucher_balance": 0,
+        "cash_balance": 61.31239
+      },
+      "scode": "0x0",
+      "status": true
+    }
+  },
+  "openrouter-credits": {
+    "endpoint": "GET https://openrouter.ai/api/v1/credits",
+    "body": {
+      "data": {
+        "total_credits": 150,
+        "total_usage": 146.342194934
+      }
+    }
+  },
+  "ark-afp-usage": {
+    "endpoint": "POST https://ark.cn-beijing.volcengineapi.com/?Action=GetAFPUsage&Version=2024-01-01",
+    "result": {
+      "PlanType": "medium",
+      "AFPFiveHour": {
+        "Quota": 10000,
+        "Used": 4936.7126,
+        "ResetTime": 1791590395622
+      },
+      "AFPDaily": {
+        "Quota": 50000,
+        "Used": 0,
+        "ResetTime": 1791590399000
+      },
+      "AFPWeekly": {
+        "Quota": 35000,
+        "Used": 11631.9112,
+        "ResetTime": 1791590399000
+      },
+      "AFPMonthly": {
+        "Quota": 100000,
+        "Used": 48805.5925,
+        "ResetTime": 1791647999000
+      }
+    }
+  },
+  "volc-billing-balance": {
+    "endpoint": "POST https://billing.volcengineapi.com/?Action=QueryBalanceAcct&Version=2022-01-01",
+    "result": {
+      "AccountID": 1000000001,
+      "ArrearsBalance": "0",
+      "AvailableBalance": "23.16",
+      "CashBalance": "23.16",
+      "CreditLimit": "0",
+      "Currency": "CNY",
+      "FreezeAmount": "0"
+    }
+  },
+  "ollama-balance": {
+    "endpoint": "GET https://ollama.com/api/balance",
+    "body": {
+      "included": {
+        "balance_usd": 0.96573,
+        "allowance_usd": 60,
+        "period": {
+          "from": "2026-09-16T14:35:30Z",
+          "until": "2026-10-16T14:35:30Z"
+        }
+      },
+      "purchased": {
+        "balance_usd": 0
+      }
+    }
+  },
+  "ollama-balance-topped-up": {
+    "endpoint": "GET https://ollama.com/api/balance（含充值余额的形态）",
+    "body": {
+      "included": {
+        "balance_usd": 60,
+        "allowance_usd": 60,
+        "period": {
+          "from": "2026-09-16T14:35:30Z",
+          "until": "2026-10-16T14:35:30Z"
+        }
+      },
+      "purchased": {
+        "balance_usd": 25.5
+      }
+    }
+  },
+  "commandcode-credits": {
+    "endpoint": "GET https://api.commandcode.ai/alpha/billing/credits",
+    "body": {
+      "credits": {
+        "belowThreshold": false,
+        "creditThreshold": 0,
+        "monthlyCredits": 0.1166577984,
+        "purchasedCredits": 0,
+        "freeCredits": 0
+      },
+      "windowLimits": {
+        "limited": true,
+        "exceeded": null,
+        "fiveHour": {
+          "used": 0,
+          "cap": 14,
+          "exceeded": false,
+          "resetAt": 0
+        },
+        "weekly": {
+          "used": 0,
+          "cap": 35,
+          "exceeded": false,
+          "resetAt": 0
+        }
+      },
+      "sandboxAccess": true,
+      "sandboxMinutes": {
+        "usedMinutes": 0,
+        "limitMinutes": 0,
+        "overageUsd": 0,
+        "resetAt": 1793491200000
+      }
+    }
+  },
+  "commandcode-window-active": {
+    "endpoint": "GET https://api.commandcode.ai/alpha/billing/credits（窗口已开始消耗的形态）",
+    "body": {
+      "credits": {
+        "belowThreshold": false,
+        "creditThreshold": 0,
+        "monthlyCredits": 43.5,
+        "purchasedCredits": 10,
+        "freeCredits": 5
+      },
+      "windowLimits": {
+        "limited": true,
+        "exceeded": false,
+        "fiveHour": {
+          "used": 3.5,
+          "cap": 14,
+          "exceeded": false,
+          "resetAt": 1793491200000
+        },
+        "weekly": {
+          "used": 21,
+          "cap": 35,
+          "exceeded": false,
+          "resetAt": 1793491200000
+        }
+      },
+      "sandboxAccess": true,
+      "sandboxMinutes": {
+        "usedMinutes": 12,
+        "limitMinutes": 60,
+        "overageUsd": 0,
+        "resetAt": 1793491200000
+      }
+    }
+  },
+  "commandcode-subscription": {
+    "endpoint": "GET https://api.commandcode.ai/alpha/billing/subscriptions",
+    "why": "额度接口（credits）没有月度信息；套餐「买到哪天」只在这个接口里，且是厂商直给的账单周期，不需要拿用量相减估算。",
+    "body": {
+      "success": true,
+      "data": {
+        "id": "sub_redacted000000000000",
+        "status": "active",
+        "userId": "00000000-0000-0000-0000-000000000000",
+        "orgId": null,
+        "createdAt": "2026-10-15T17:41:49.000Z",
+        "priceId": "price_redacted0000000000",
+        "quantity": 1,
+        "cancelAtPeriodEnd": false,
+        "currentPeriodStart": "2026-10-15T17:41:49.000Z",
+        "currentPeriodEnd": "2026-11-15T17:41:49.000Z",
+        "endedAt": null,
+        "cancelAt": null,
+        "canceledAt": null,
+        "planId": "individual-goat",
+        "pendingPhase": null,
+        "renewalPending": null
+      }
+    }
+  },
+  "commandcode-subscription-canceled": {
+    "endpoint": "GET https://api.commandcode.ai/alpha/billing/subscriptions（已取消自动续费的形态）",
+    "why": "「周期还剩 N 天」与「到期不续」是两条独立事实：周额度会重置，套餐到期是彻底不能再用。缺了 cancelAtPeriodEnd 就会把「剩 10 天」误读成「10 天后自动续」。",
+    "body": {
+      "success": true,
+      "data": {
+        "id": "sub_redacted111111111111",
+        "status": "active",
+        "userId": "00000000-0000-0000-0000-000000000001",
+        "orgId": null,
+        "createdAt": "2026-10-11T04:54:52.000Z",
+        "priceId": "price_redacted0000000000",
+        "quantity": 1,
+        "cancelAtPeriodEnd": true,
+        "currentPeriodStart": "2026-10-11T04:54:52.000Z",
+        "currentPeriodEnd": "2026-11-11T04:54:52.000Z",
+        "endedAt": null,
+        "cancelAt": "2026-11-11T04:54:52.000Z",
+        "canceledAt": "2026-10-13T06:54:15.000Z",
+        "planId": "individual-goat",
+        "pendingPhase": null,
+        "renewalPending": null
+      }
+    }
+  },
+  "commandcode-subscription-none": {
+    "endpoint": "GET https://api.commandcode.ai/alpha/billing/subscriptions（该账号没有有效订阅）",
+    "why": "200 但 data 为 null：必须当成「没有计费周期」而不是查询失败——额度接口照常有数，卡片不能因为少一行周期就整张变红。",
+    "body": {
+      "success": true,
+      "data": null
+    }
+  },
+  "zhipu-balance": {
+    "endpoint": "GET https://open.bigmodel.cn/api/biz/account/query-customer-account-report",
+    "body": {
+      "code": 200,
+      "msg": "操作成功",
+      "data": {
+        "balance": 150.724800845,
+        "rechargeAmount": 400.0,
+        "giveAmount": 0.0,
+        "totalSpendAmount": 249.275199155,
+        "availableBalance": 150.724800845,
+        "frozenBalance": 0,
+        "creditBalance": null,
+        "creditStatus": "NOT_OPEN"
+      },
+      "success": true
+    }
+  },
+  "zhipu-balance-missing": {
+    "endpoint": "GET https://open.bigmodel.cn/api/biz/<不存在的子路径>",
+    "why": "网关把「接口不存在」也包成 HTTP 200，只在 body 里给业务码——适配器必须据此判失败，绝不能显示成 0 余额。",
+    "body": {
+      "code": 404,
+      "msg": "接口不存在: /api/biz/account/query-customer-account-report2",
+      "success": false
+    }
+  },
+  "codex-usage-weekly": {
+    "endpoint": "GET https://chatgpt.com/backend-api/wham/usage",
+    "why": "该账号只有 primary_window 且 limit_window_seconds=604800（一周）——槽位名不代表周期，必须按时长分类。",
+    "body": {
+      "plan_type": "prolite",
+      "rate_limit": {
+        "allowed": true,
+        "limit_reached": false,
+        "primary_window": {
+          "used_percent": 73,
+          "limit_window_seconds": 604800,
+          "reset_after_seconds": 577339,
+          "reset_at": 1792215730
+        },
+        "secondary_window": null
+      },
+      "code_review_rate_limit": null,
+      "credits": {
+        "has_credits": false,
+        "unlimited": false,
+        "overage_limit_reached": false,
+        "balance": "0"
+      },
+      "spend_control": {
+        "reached": false,
+        "individual_limit": null
+      },
+      "rate_limit_reset_credits": {
+        "available_count": 1,
+        "applicable_available_count": 0
+      }
+    }
+  },
+  "codex-usage-two-windows": {
+    "endpoint": "GET https://chatgpt.com/backend-api/wham/usage（双窗口形态）",
+    "why": "验证 5 小时与每周两个窗口都由 limit_window_seconds 决定身份（而不是 primary/secondary 的位置），且 reset_at 的 unix 秒被正确换成毫秒。",
+    "body": {
+      "plan_type": "plus",
+      "rate_limit": {
+        "limit_reached": false,
+        "primary_window": {
+          "used_percent": 12,
+          "limit_window_seconds": 18000,
+          "reset_after_seconds": 3600,
+          "reset_at": 1792215730
+        },
+        "secondary_window": {
+          "used_percent": 40,
+          "limit_window_seconds": 604800,
+          "reset_after_seconds": 400000,
+          "reset_at": 1792615730
+        }
+      },
+      "code_review_rate_limit": {
+        "limit_reached": false,
+        "primary_window": {
+          "used_percent": 5,
+          "limit_window_seconds": 604800,
+          "reset_after_seconds": 100,
+          "reset_at": 1792219999
+        }
+      },
+      "credits": {
+        "has_credits": true,
+        "unlimited": false,
+        "overage_limit_reached": false,
+        "balance": "12.5"
+      },
+      "spend_control": {
+        "reached": false,
+        "individual_limit": null
+      },
+      "rate_limit_reset_credits": {
+        "available_count": 0,
+        "applicable_available_count": 0
+      }
+    }
+  },
+  "cline-me": {
+    "endpoint": "GET https://api.cline.bot/api/v1/users/me",
+    "capturedAt": "2026-10-13",
+    "why": "验证账号 id 从 data.id 读出（额度接口必须先拿到它）；邮箱等与查询无关的字段已脱敏。",
+    "body": {
+      "data": {
+        "id": "usr-00000000000000000000000000",
+        "email": "redacted@example.com",
+        "displayName": "sample",
+        "termsAcceptedAt": "2026-10-13T06:31:37.699231Z",
+        "clineBenchConsent": true,
+        "organizations": [],
+        "createdAt": "2026-10-13T06:31:26.477848Z",
+        "updatedAt": "2026-10-13T06:31:37.699801Z"
+      },
+      "success": true
+    }
+  },
+  "cline-balance": {
+    "endpoint": "GET https://api.cline.bot/api/v1/users/{id}/balance",
+    "capturedAt": "2026-10-13",
+    "why": "验证余额是**微美元整数**（balance=-213825 ⇒ −$0.213825，与接口自己的 402 文案 `$-0.21` 一致），且负值不被夹成 0。",
+    "body": {
+      "data": {
+        "userId": "usr-00000000000000000000000000",
+        "balance": -213825
+      },
+      "success": true
+    }
+  },
+  "cline-usages": {
+    "endpoint": "GET https://api.cline.bot/api/v1/users/{id}/usages",
+    "capturedAt": "2026-10-13",
+    "why": "验证三条口径：①订阅内的 cline-pass/* 行 creditsUsed=0 而 costUsd 非 0（参考价值 ≠ 扣费）；②按量行 creditsUsed 非 0 必须计入实际扣费；③模型名不以 cline-pass/ 开头的要被数成 metered（通道计费口径的风险面）。",
+    "body": {
+      "data": {
+        "items": [
+          {
+            "id": "usg-0000000000000000000000000000",
+            "userId": "usr-00000000000000000000000000",
+            "createdAt": "2026-10-13T07:09:43.000000Z",
+            "creditsUsed": 0,
+            "costUsd": 159351,
+            "operation": "chat_completion",
+            "aiInferenceProviderName": "vercel",
+            "aiModelTypeName": "deepseek",
+            "aiModelName": "cline-pass/deepseek-v4.1-flash",
+            "promptTokens": 243265,
+            "completionTokens": 1110,
+            "totalTokens": 244375,
+            "cachedTokens": 0,
+            "generationId": "gen_0000000000000000000000000",
+            "metadata": {
+              "is_byok": false,
+              "is_stream": true,
+              "raw_model": "deepseek/deepseek-v4.1-flash"
+            }
+          },
+          {
+            "id": "usg-0000000000000000000000000001",
+            "userId": "usr-00000000000000000000000000",
+            "createdAt": "2026-10-13T07:05:26.000000Z",
+            "creditsUsed": 0,
+            "costUsd": 77480,
+            "operation": "chat_completion",
+            "aiInferenceProviderName": "vercel",
+            "aiModelName": "cline-pass/glm-5.3",
+            "promptTokens": 175,
+            "completionTokens": 123,
+            "totalTokens": 298,
+            "cachedTokens": 0,
+            "metadata": {
+              "is_byok": false,
+              "is_stream": false,
+              "raw_model": "z-ai/glm-5.3"
+            }
+          },
+          {
+            "id": "usg-0000000000000000000000000002",
+            "userId": "usr-00000000000000000000000000",
+            "createdAt": "2026-10-13T06:52:00.000000Z",
+            "creditsUsed": 384208,
+            "costUsd": 38420800,
+            "operation": "chat_completion",
+            "aiInferenceProviderName": "anthropic",
+            "aiModelName": "claude-opus-5.5",
+            "promptTokens": 90000,
+            "completionTokens": 6036,
+            "totalTokens": 96036,
+            "cachedTokens": 0,
+            "metadata": {
+              "is_byok": false,
+              "is_stream": false,
+              "raw_model": "anthropic/claude-opus-5.5"
+            }
+          }
+        ]
+      },
+      "success": true
+    }
+  },
+  "cline-plan": {
+    "endpoint": "GET https://api.cline.bot/api/v1/users/me/plan",
+    "capturedAt": "2026-10-17",
+    "why": "控制台订阅页自己就调这个端点（浏览器网络面板实测）。验证套餐名/计费周期/本周期结束时间/已排定取消时间都从供应商字段取；标识字段已脱敏。",
+    "body": {
+      "data": {
+        "planHistoryId": "iph-0000000000000000000000000",
+        "userId": "usr-00000000000000000000000000",
+        "plan": {
+          "id": "pln-0000000000000000000000000",
+          "name": "Cline Pass (Monthly)[Internal]",
+          "displayName": "Cline Pass (Monthly)",
+          "type": "individual",
+          "interval": "Monthly",
+          "pricePerSeatCents": 999,
+          "maxSeats": 1000000,
+          "entitlements": {
+            "cline_pass": {
+              "enabled": true
+            }
+          },
+          "isActive": true
+        },
+        "subscriptionId": "sub_000000000000000",
+        "currentPeriodStart": "2026-10-13T06:42:54Z",
+        "currentPeriodEnd": "2026-11-13T06:42:54Z",
+        "cancelAt": "2026-11-13T06:42:54Z",
+        "canceledAt": "2026-10-13T06:44:00Z"
+      },
+      "success": true
+    }
+  },
+  "cline-usage-limits": {
+    "endpoint": "GET https://api.cline.bot/api/v1/users/me/plan/usage-limits",
+    "capturedAt": "2026-10-17",
+    "why": "★这是 ClinePass 周期额度的**真**端点。要注意三件事：①`percentUsed` 是**已用**百分比（与 OpenCode Go 的 percent 同向、与「剩余」反向）；②`five_hour` 窗口在刚重置时可以**不带 resetsAt**（不是 0，而是字段缺席）；③三个窗口是三把独立的锁，不能相加。",
+    "body": {
+      "data": {
+        "limits": [
+          {
+            "type": "five_hour",
+            "percentUsed": 0
+          },
+          {
+            "type": "weekly",
+            "percentUsed": 23,
+            "resetsAt": "2026-10-20T07:00:11.041648666Z"
+          },
+          {
+            "type": "monthly",
+            "percentUsed": 11,
+            "resetsAt": "2026-11-12T07:00:11.043056654Z"
+          }
+        ]
+      },
+      "success": true
+    }
+  },
+  "opendesign-workspaces-current": {
+    "endpoint": "GET https://amr-api.open-design.ai/api/v1/workspaces/current",
+    "how": "2026-10-14 在测试环境控制台页面（已登录）实测抓取；标识字段已脱敏为 xxx（只留结构）。",
+    "body": {
+      "userId": "xxx",
+      "appUserId": "xxx",
+      "workspaceId": "ws-xxx",
+      "workspaceName": "xxx workspace",
+      "workspaceIconKey": "person",
+      "workspaceType": "personal",
+      "workspaceMemberId": "xxx",
+      "role": "owner",
+      "memberStatus": "active",
+      "lifecycleState": "active",
+      "billingState": "free",
+      "planId": null,
+      "personalMembershipTier": "plus",
+      "providerMode": "platform_credits",
+      "seatSummary": {
+        "seatLimit": 1,
+        "usedSeats": 1,
+        "availableSeats": 0,
+        "isSeatFull": true
+      },
+      "billingRecovery": {
+        "canEnterBillingRecovery": false,
+        "recoveryUrl": null
+      }
+    }
+  },
+  "opendesign-coding-plan-usage": {
+    "endpoint": "GET https://amr-api.open-design.ai/api/v1/workspaces/{workspaceId}/billing/coding-plan-usage",
+    "how": "2026-10-14 实测（Plus 套餐，只有 7 天窗口；Go 才有 5 小时窗口）。",
+    "body": {
+      "workspaceId": "ws-xxx",
+      "generatedAt": "2026-10-14T03:59:12.040Z",
+      "eligible": true,
+      "tier": "plus",
+      "windows": [
+        {
+          "policyId": "model_limit_policy_demo",
+          "durationSeconds": 604800,
+          "resetMode": "anchored_recurring",
+          "usedCredits": "476",
+          "limitCredits": "200000",
+          "remainingCredits": "199524",
+          "windowStart": "2026-10-13T09:44:38.397Z",
+          "resetsAt": "2026-10-20T09:44:38.397Z"
+        }
+      ]
+    }
+  },
+  "opendesign-coding-plan-usage-two-windows": {
+    "endpoint": "同上（Go 档：5 小时 + 7 天两个窗口，用来验「逐条展示、绝不相加」）",
+    "how": "结构按官方文档 Go 档的窗口组合合成（两个窗口的真实数字会漂移，故断言只看口径）。",
+    "body": {
+      "workspaceId": "ws-xxx",
+      "generatedAt": "2026-10-14T03:59:12.040Z",
+      "eligible": true,
+      "tier": "go",
+      "windows": [
+        {
+          "policyId": "p-5h",
+          "durationSeconds": 18000,
+          "resetMode": "activity_triggered",
+          "usedCredits": "90000",
+          "limitCredits": "100000",
+          "remainingCredits": "10000",
+          "windowStart": "2026-10-14T00:00:00.000Z",
+          "resetsAt": "2026-10-14T05:00:00.000Z"
+        },
+        {
+          "policyId": "p-7d",
+          "durationSeconds": 604800,
+          "resetMode": "anchored_recurring",
+          "usedCredits": "100000",
+          "limitCredits": "1200000",
+          "remainingCredits": "1100000",
+          "windowStart": "2026-10-13T09:44:38.397Z",
+          "resetsAt": "2026-10-20T09:44:38.397Z"
+        }
+      ]
+    }
+  },
+  "opendesign-billing-summary": {
+    "endpoint": "GET https://amr-api.open-design.ai/api/v1/billing/summary?timeZone=Asia%2FHong_Kong",
+    "how": "2026-10-14 实测（钱包 $0、creditsPerUsd=10000、累计消耗与充值都在这一份里）。",
+    "body": {
+      "balanceUsd": "0.0000",
+      "creditsPerUsd": 10000,
+      "balances": {
+        "subscriptionCredits": "0",
+        "rechargeCredits": "0",
+        "totalAvailableCredits": "0"
+      },
+      "subscriptionCreditsUsd": "0.0000",
+      "rechargeCreditsUsd": "0.0000",
+      "totalAvailableCreditsUsd": "0.0000",
+      "membershipTier": "plus",
+      "billingInterval": "monthly",
+      "subscriptionStatus": "active",
+      "subscriptionEntitlementStatus": "active",
+      "latestPaidSubscriptionInvoiceId": "in_xxx",
+      "personalSubscriptionUpgradeState": "convertible",
+      "personalSubscriptionCheckoutAllowed": true,
+      "subscriptionCancelAtPeriodEnd": false,
+      "subscriptionCurrentPeriodStart": "2026-10-01T04:12:08.000Z",
+      "subscriptionCurrentPeriodEnd": "2026-11-01T04:12:08.000Z",
+      "pendingSubscriptionChange": null,
+      "firstMonthIntroEligible": false,
+      "availableActions": [
+        "subscription_checkout",
+        "billing_portal"
+      ],
+      "totalRechargedUsd": "0.5000",
+      "totalConsumedUsd": "20.2781",
+      "todayConsumedUsd": "0.0000",
+      "rechargeCount": 1,
+      "usageCount": 5087,
+      "updatedAt": "2026-10-14T02:36:46.324Z"
+    }
+  },
+  "opendesign-coding-plan-not-eligible": {
+    "endpoint": "同上（eligible=false：没有 Design Plan 权益时的形状）",
+    "how": "结构按接口契约合成，用来验「没有权益 ≠ 查询失败」。",
+    "body": {
+      "workspaceId": "ws-xxx",
+      "generatedAt": "2026-10-14T03:59:12.040Z",
+      "eligible": false,
+      "tier": null,
+      "windows": []
+    }
+  },
+  "opendesign-preflight": {
+    "endpoint": "GET https://amr-api.open-design.ai/api/v1/workspaces/{workspaceId}/billing/preflight",
+    "how": "用设备登录控制密钥（Bearer）实测：preflight 接受控制密钥并返回 codingPlan.windows；同一把密钥打 coding-plan-usage 是 401。",
+    "body": {
+      "schemaVersion": 1,
+      "workspaceId": "ws-demo",
+      "workspaceMemberId": "wm-demo",
+      "modelId": null,
+      "generatedAt": "2026-10-21T15:26:05.512Z",
+      "balanceUsd": "19.8358",
+      "codingPlan": {
+        "workspaceId": "ws-demo",
+        "generatedAt": "2026-10-21T15:26:05.511Z",
+        "eligible": true,
+        "tier": "plus",
+        "windows": [
+          {
+            "policyId": "model_limit_policy_demo",
+            "durationSeconds": 604800,
+            "resetMode": "anchored_recurring",
+            "usedCredits": "10971",
+            "limitCredits": "200000",
+            "remainingCredits": "189029",
+            "windowStart": "2026-10-20T12:35:37.000Z",
+            "resetsAt": "2026-10-27T12:35:37.000Z"
+          }
+        ]
+      },
+      "modelCovered": null,
+      "funding": "wallet"
+    }
+  }
+}

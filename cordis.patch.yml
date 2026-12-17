@@ -1,0 +1,15 @@
+# dsh-szg-token-report: insert the plugin row into any DSH profile.
+#
+# The row references this package by name so Node module resolution finds the installed code.
+# All Config fields have schema defaults; override only what you need.
+- insert:
+    - id: szg-token-report
+      name: 'dsh-szg-token-report'
+      config:
+        enabled: true
+        ttlMs: 20000
+        days: 30
+        weeks: 12
+        sessionTop: 20
+        usdToCny: 7.2
+        warmupMs: 8000
